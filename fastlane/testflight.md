@@ -120,7 +120,7 @@ There can be a delay after you start a workflow before the screen changes. Refre
 1. On the right side, click "Run Workflow", and tap the green `Run workflow` button.
 1. Wait, and within a minute or two you should see a green checkmark indicating the workflow succeeded.
 
-> New with changes *Apple* instituted in May 2025. There is one capability for the main Loop Identifier that has to be manually added. The Add Identifiers action cannot do it for you. Details are found at [Add Time Sensitive Capability](#add-time-sensitive-capability).
+> New with changes *Apple* instituted in May 2025. There is one capability, for the Loop and WatchApp Identifiers, that has to be manually added. The Add Identifiers action cannot do it for you. Details are found at [Add Time Sensitive Capability](#add-time-sensitive-capability).
 
 ## Create App Group
 
@@ -133,7 +133,7 @@ If you have already built Loop via Xcode using this Apple ID, you can skip ahead
 
 ## Add App Group to Bundle Identifiers
 
-Note 1 - If you previously built with Xcode, the `Names` listed below may be different, but the `Identifiers` will match. A table is provided below the steps to assist. The Add Identifier Action that you completed above generates 7 identifiers, but only 5 need to be modified as indicated in this step.
+Note 1 - If you previously built with Xcode, the `Names` listed below may be different, but the `Identifiers` will match. A table is provided below the steps to assist. The Add Identifier Action that you completed above generates 7 identifiers, but only 6 need to be modified as indicated in this step.
 
 Note 2 - Depending on your build history, you may find some of the Identifiers are already configured - and you are just verifying the status; but in other cases, you will need to configure the Identifiers.
 
@@ -143,6 +143,7 @@ Note 2 - Depending on your build history, you may find some of the Identifiers a
     * Loop Intent Extension
     * Loop Status Extension
     * Loop Widget Extension
+    * WatchApp (see Add Time Sensitive Capability)
     * Loop Complications
 1. Click on the identifier's name.
 1. On the "App Groups" capabilities, click on the "Configure" button.
@@ -154,12 +155,14 @@ Note 2 - Depending on your build history, you may find some of the Identifiers a
 
 ### Add Time Sensitive Capability
 
-For the Loop Identifier, you must manually add a capability if it is not already selected.
+For the Loop and WatchApp Identifiers, you must manually add a capability if it is not already selected. This branch signs the watch app with time-sensitive notifications, so WatchApp needs it too.
 
 1. Go to [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list) on the Apple Developer site.
-1. Click on the Loop identifier name
+1. Click on the Loop identifier name, and afterwards do the same for the WatchApp identifier name
 1, Scroll down on the screen looking at Capabilities until you reach `Time Sensitive Notifications`
 1. Make sure the Enable box to the left is selected - if you make a change, then you need to save the Identifier
+
+If you change an identifier after an earlier build, Apple marks its old profile invalid, and the next Build Loop replaces it.
 
 #### Table with Name and Identifier for Loop
 
