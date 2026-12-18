@@ -162,7 +162,7 @@ For the Loop and WatchApp Identifiers, you must manually add a capability if it 
 1, Scroll down on the screen looking at Capabilities until you reach `Time Sensitive Notifications`
 1. Make sure the Enable box to the left is selected - if you make a change, then you need to save the Identifier
 
-If you change an identifier after an earlier build, Apple marks its old profile invalid, and the next Build Loop replaces it.
+If you change an identifier after Create Certificates has run, Apple marks that identifier's profile invalid. Run Create Certificates again before Build Loop: it replaces invalid profiles, while Build Loop only reuses the stored ones and fails at signing.
 
 #### Table with Name and Identifier for Loop
 
